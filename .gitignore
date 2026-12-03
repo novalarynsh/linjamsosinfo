@@ -21,5 +21,6 @@ node_modules/
 .gemini/
 .agent/cache/
 .agent/logs/
-.DESIGN.md
-.GEMINI.md
+DESIGN.md
+GEMINI.md
+.agent/

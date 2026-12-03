@@ -116,7 +116,7 @@ window.SERVICES_DATA = [
   },
   {
     id: "santunan-kematian-sankem",
-    title: "Layanan Pengajuan Bantuan Santunan Kematian (SANKEM)",
+    title: "Pelayanan Pengajuan Bantuan Santunan Kematian (SANKEM)",
     shortTitle: "Santunan Kematian (SANKEM)",
     categoryTag: "Bantuan Sosial",
     whatIsIt:
@@ -180,7 +180,7 @@ window.SERVICES_DATA = [
   },
   {
     id: "bantuan-korban-bencana",
-    title: "Layanan Bantuan Sosial Korban Bencana Alam dan Sosial",
+    title: "Pelayanan Bantuan Sosial Korban Bencana Alam dan Sosial",
     shortTitle: "Bantuan Korban Bencana",
     categoryTag: "Tanggap Darurat",
     whatIsIt:
