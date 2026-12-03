@@ -1,0 +1,803 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   Design Tokens (DESIGN.md — civic-visual-cooperative-design)
+   ========================================================================== */
+:root {
+  /* Colors */
+  --primary-dark: #0a1931;
+  --primary-blue: #15305B;
+  --accent-yellow: #FBBF24;
+  --accent-yellow-light: #FEF3C7;
+  --accent-blue-light: #3B82F6;
+  --canvas-white: #ffffff;
+  --surface-pale: #F3F4F6;
+  --border-light: #E5E7EB;
+  --text-dark: #1F2937;
+  --text-muted: #4B5563;
+  --glow-blue: rgba(59, 130, 246, 0.15);
+  --glow-yellow: rgba(251, 191, 36, 0.25);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display-huge: 64px;
+  --text-section-title: 42px;
+  --text-card-title: 22px;
+  --text-body: 16px;
+  --text-label-mono: 13px;
+
+  /* Shapes */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s ease;
+}
+
+/* ==========================================================================
+   Modern Custom Scrollbar
+   ========================================================================== */
+html {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  background-color: var(--canvas-white);
+  color: var(--text-dark);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-blue) var(--surface-pale);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-pale);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-blue) 0%, var(--accent-blue-light) 100%);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--surface-pale);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-dark) 0%, var(--accent-yellow) 100%);
+}
+
+/* ==========================================================================
+   Base Typography & Focus
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--canvas-white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display,
+.font-heading {
+  font-family: var(--font-display);
+  color: inherit;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.type-display-huge {
+  font-family: var(--font-display);
+  font-size: clamp(2.375rem, 5vw, var(--text-display-huge));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.type-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, var(--text-section-title));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.type-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-card-title);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.type-label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-mono);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue-light);
+  outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+textarea,
+select {
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-blue-light);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--glow-blue);
+}
+
+/* ==========================================================================
+   Layered Backgrounds, Dot-Matrix, Floating Orbits & Diagonal Accents
+   ========================================================================== */
+.bg-hero-layered {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--primary-dark);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(251, 191, 36, 0.18) 0%, transparent 40%),
+    linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+  color: var(--canvas-white);
+}
+
+.bg-sapphire-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--primary-blue);
+  background-image:
+    radial-gradient(circle at 84% 16%, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 14% 82%, rgba(59, 130, 246, 0.22) 0%, transparent 44%),
+    linear-gradient(160deg, var(--primary-dark) 0%, var(--primary-blue) 60%, #1d3f75 100%);
+  color: var(--canvas-white);
+}
+
+.bg-dot-matrix,
+.dot-matrix-light {
+  background-image: radial-gradient(rgba(21, 48, 91, 0.14) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.dot-matrix-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.floating-orb,
+.orbit-ball {
+  position: absolute;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(251, 191, 36, 0.34),
+    rgba(59, 130, 246, 0.16) 55%,
+    transparent 75%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.floating-orb--blue,
+.orbit-ball--blue {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(59, 130, 246, 0.32),
+    rgba(21, 48, 91, 0.14) 60%,
+    transparent 78%
+  );
+}
+
+.diagonal-accent {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(251, 191, 36, 0.32) 0 3px,
+    transparent 3px 10px
+  );
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Organic SVG Wave Dividers with Fluid Shimmer
+   ========================================================================== */
+.wave-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.wave-svg {
+  display: block;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin-left: -6%;
+}
+
+.wave-path-back {
+  fill: var(--primary-blue);
+  opacity: 0.55;
+  transform-origin: center bottom;
+  animation: waveShimmerReverse 12s ease-in-out infinite alternate;
+}
+
+.wave-path-front {
+  fill: var(--primary-dark);
+  transform-origin: center bottom;
+  animation: waveShimmer 9s ease-in-out infinite alternate;
+}
+
+.wave-divider--to-white .wave-path-back {
+  fill: rgba(243, 244, 246, 0.45);
+}
+
+.wave-divider--to-white .wave-path-front {
+  fill: var(--canvas-white);
+}
+
+@keyframes waveShimmer {
+  0% {
+    transform: translate3d(-2%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -3px, 0) scaleY(1.04);
+  }
+  100% {
+    transform: translate3d(3%, 2px, 0) scaleY(0.97);
+  }
+}
+
+@keyframes waveShimmerReverse {
+  0% {
+    transform: translate3d(2.5%, 2px, 0) scaleY(0.98);
+  }
+  50% {
+    transform: translate3d(-1%, -2px, 0) scaleY(1.05);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0) scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   Civic Cards, Spotlight Shadow & Tactile Micro-interactions
+   ========================================================================== */
+.civic-card,
+.surface-card,
+.spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-opacity: 0;
+  --spotlight-color: rgba(251, 191, 36, 0.14);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--canvas-white);
+  color: var(--text-dark);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 26px -14px var(--glow-blue);
+  transition:
+    transform 0.35s var(--ease-bouncy),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-smooth),
+    background-color 0.25s ease;
+}
+
+.civic-card--lg {
+  border-radius: var(--radius-lg);
+}
+
+.surface-stone {
+  background-color: var(--surface-pale);
+  color: var(--text-dark);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: var(--radius-md);
+}
+
+.band-deep-green {
+  background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+  color: var(--canvas-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px -20px rgba(10, 25, 49, 0.45);
+}
+
+.spotlight-card::before,
+.civic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spotlight-opacity);
+  background: radial-gradient(
+    380px circle at var(--spotlight-x) var(--spotlight-y),
+    var(--spotlight-color),
+    rgba(59, 130, 246, 0.08) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.spotlight-card > *,
+.civic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.civic-card:hover,
+.spotlight-card:hover,
+.tactile-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-yellow);
+  box-shadow:
+    0 18px 36px -12px var(--glow-blue),
+    0 10px 26px -8px var(--glow-yellow);
+}
+
+.tactile-card {
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.35s var(--ease-bouncy),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+.spotlight-card--dark,
+.bg-hero-layered .spotlight-card,
+.bg-sapphire-band .spotlight-card,
+.band-deep-green .spotlight-card {
+  --spotlight-color: rgba(251, 191, 36, 0.18);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: var(--canvas-white);
+}
+
+.spotlight-card--dark:hover,
+.bg-hero-layered .spotlight-card:hover,
+.bg-sapphire-band .spotlight-card:hover,
+.band-deep-green .spotlight-card:hover {
+  border-color: var(--accent-yellow);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Micro-interactions pada ikon & aksi */
+.civic-card i,
+.civic-card svg,
+.spotlight-card i,
+.spotlight-card svg,
+.service-nav-tab svg,
+.btn-primary svg {
+  transition: transform 0.3s var(--ease-bouncy), color 0.2s ease;
+}
+
+.civic-card:hover i,
+.civic-card:hover svg,
+.spotlight-card:hover i,
+.spotlight-card:hover svg {
+  transform: translateY(-1px) rotate(-4deg) scale(1.06);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-yellow);
+  color: var(--primary-dark);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--accent-yellow);
+  box-shadow: 0 8px 20px -6px var(--glow-yellow);
+  transition:
+    transform 0.28s var(--ease-bouncy),
+    background-color var(--transition-fast),
+    box-shadow 0.28s ease;
+}
+
+.btn-primary:hover {
+  background-color: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px var(--glow-yellow);
+}
+
+.badge-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-yellow-light);
+  color: var(--primary-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+}
+
+/* ==========================================================================
+   Magnetic Sliding Navigation Indicator
+   ========================================================================== */
+.service-nav-track {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+}
+
+.service-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow:
+    0 10px 24px -8px rgba(10, 25, 49, 0.45),
+    0 4px 14px -4px var(--glow-yellow);
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+}
+
+.service-nav-tab {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-full);
+  color: var(--text-dark);
+  transition:
+    color var(--transition-fast),
+    transform 0.25s var(--ease-bouncy);
+}
+
+.service-nav-tab:hover {
+  color: var(--primary-blue);
+}
+
+.service-nav-tab[aria-selected="true"],
+.service-nav-tab[aria-current="true"],
+.service-nav-tab.is-active,
+.service-nav-tab.is-active:hover {
+  color: var(--canvas-white);
+}
+
+/* ==========================================================================
+   Scroll-Linked Timeline & Phone Mockup 'Our App Screenshot' Visualizer
+   ========================================================================== */
+.timeline-container {
+  position: relative;
+}
+
+.timeline-track {
+  position: absolute;
+  left: 17px;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  background-color: rgba(59, 130, 246, 0.22);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-yellow) 0%, var(--accent-blue-light) 100%);
+  border-radius: var(--radius-full);
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-progress, 0));
+  will-change: transform;
+}
+
+.timeline-step {
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.timeline-node {
+  z-index: 2;
+  background-color: var(--canvas-white);
+  color: var(--primary-blue);
+  border: 2px solid rgba(59, 130, 246, 0.35);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s var(--ease-bouncy),
+    box-shadow 0.25s ease;
+}
+
+.timeline-step.is-reached .timeline-node {
+  background-color: var(--primary-blue);
+  border-color: var(--accent-blue-light);
+  color: var(--canvas-white);
+}
+
+.timeline-step.is-active .timeline-node {
+  background-color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  color: var(--primary-dark);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px var(--glow-yellow);
+}
+
+.timeline-step.is-active .civic-card,
+.timeline-step.is-active .spotlight-card {
+  border-color: var(--accent-yellow);
+  box-shadow:
+    0 16px 32px -12px var(--glow-blue),
+    0 8px 24px -8px var(--glow-yellow);
+}
+
+.bg-sapphire-band .timeline-track,
+.band-deep-green .timeline-track {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.bg-sapphire-band .timeline-node,
+.band-deep-green .timeline-node {
+  background-color: var(--primary-dark);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: var(--canvas-white);
+}
+
+.bg-sapphire-band .timeline-step.is-reached .timeline-node,
+.band-deep-green .timeline-step.is-reached .timeline-node {
+  background-color: var(--accent-blue-light);
+  border-color: var(--accent-blue-light);
+  color: var(--canvas-white);
+}
+
+.bg-sapphire-band .timeline-step.is-active .timeline-node,
+.band-deep-green .timeline-step.is-active .timeline-node {
+  background-color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  color: var(--primary-dark);
+}
+
+/* Smartphone Mockup Visualizer ('Our App Screenshot') */
+.phone-visualizer-sticky {
+  position: sticky;
+  top: 2rem;
+}
+
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  padding: 14px;
+  border-radius: 40px;
+  background: linear-gradient(155deg, #1b3b70 0%, var(--primary-dark) 62%, #061021 100%);
+  border: 2px solid rgba(59, 130, 246, 0.38);
+  box-shadow:
+    0 28px 60px -18px rgba(10, 25, 49, 0.65),
+    0 0 0 6px rgba(59, 130, 246, 0.1),
+    0 12px 30px -10px var(--glow-yellow);
+}
+
+.phone-notch {
+  width: 112px;
+  height: 22px;
+  margin: 0 auto 10px;
+  border-radius: var(--radius-full);
+  background-color: #050d1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.phone-notch::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  transform: translateY(-50%);
+  background: radial-gradient(circle, var(--accent-blue-light), #0f2447);
+}
+
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--canvas-white) 0%, var(--surface-pale) 100%);
+  color: var(--text-dark);
+  padding: 18px;
+  min-height: 440px;
+  border: 1px solid var(--border-light);
+}
+
+.phone-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.phone-step-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--canvas-white);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow:
+    0 12px 24px -12px var(--glow-blue),
+    0 6px 16px -8px var(--glow-yellow);
+}
+
+.phone-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-yellow);
+  color: var(--primary-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.phone-route-svg {
+  width: 100%;
+  height: 58px;
+  overflow: visible;
+}
+
+.phone-route-track {
+  fill: none;
+  stroke: var(--border-light);
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+}
+
+.phone-route-path {
+  fill: none;
+  stroke: url(#phoneRouteGradient);
+  stroke: var(--accent-blue-light);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+}
+
+.phone-progress-bar {
+  height: 6px;
+  width: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--border-light);
+  overflow: hidden;
+}
+
+.phone-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--primary-blue) 0%, var(--accent-blue-light) 55%, var(--accent-yellow) 100%);
+  transition: width 0.35s var(--ease-smooth);
+}
+
+/* ==========================================================================
+   Stagger & Panel Helpers
+   ========================================================================== */
+.stagger-item {
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .wave-path-back,
+  .wave-path-front {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .spotlight-card::before,
+  .civic-card::before {
+    display: none !important;
+  }
+
+  .civic-card:hover,
+  .spotlight-card:hover,
+  .tactile-card:hover,
+  .btn-primary:hover,
+  .service-nav-tab:hover {
+    transform: none !important;
+  }
+
+  .timeline-progress {
+    transform: scaleY(1) !important;
+  }
+
+  .phone-route-path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+# --- 1. Sistem Operasi & File Manager (CachyOS / Linux / macOS / Windows) ---
+.directory
+*~
+*.swp
+*.swo
+.Trash-*
+.DS_Store
+Thumbs.db
+
+# --- 2. Editor & IDE ---
+.vscode/
+.idea/
+
+# --- 3. Environment, Log & Dependensi (jaga-jaga jika ada) ---
+.env
+.env.local
+*.log
+node_modules/
+
+# --- 4. Cache & State Lokal AI Agent ---
+.gemini/
+.agent/cache/
+.agent/logs/
+.DESIGN.md
+.GEMINI.md
